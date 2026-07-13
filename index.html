@@ -63,11 +63,13 @@
   /* ===== top nav ===== */
   nav.top{
     position:fixed;top:0;left:0;right:0;z-index:10;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:12px 22px;
-    background:rgba(23,50,95,.65);backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:flex-start;
+    flex-wrap:wrap;gap:10px 14px;
+    padding:10px 20px;
+    background:rgba(23,50,95,.75);backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.top .links{margin-left:auto}
   nav.top .logo{font-family:'Jua',sans-serif;color:var(--gold-2);
     text-decoration:none;font-size:1.05rem;white-space:nowrap}
   nav.top .links{display:flex;gap:6px}
@@ -77,6 +79,26 @@
     transition:background .15s ease,color .15s ease;white-space:nowrap}
   nav.top .links a:hover{background:rgba(247,201,72,.18);color:var(--gold-2)}
   section{scroll-margin-top:64px}
+
+  /* mini music player */
+  .miniplayer{display:flex;align-items:center;gap:9px;
+    background:linear-gradient(90deg,rgba(247,201,72,.22),rgba(255,93,143,.18));
+    border:1px solid rgba(247,201,72,.45);border-radius:999px;
+    padding:5px 12px 5px 6px;backdrop-filter:blur(6px)}
+  .mp-toggle{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--gold),#ffb703);color:#3a2600;
+    font-size:.82rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding-left:2px;transition:transform .15s ease}
+  .mp-toggle:hover{transform:scale(1.08)}
+  .mp-note{font-size:.9rem;animation:spin 4s linear infinite;display:inline-block}
+  .mp-title{font-family:'Jua',sans-serif;color:var(--gold-2);font-size:.82rem;white-space:nowrap}
+  .mp-vol{width:64px;accent-color:var(--gold);cursor:pointer}
+  .miniplayer.paused .mp-note{animation-play-state:paused;opacity:.5}
+  @media(max-width:720px){
+    .mp-title{display:none}
+    .mp-vol{width:48px}
+  }
+  @media(max-width:460px){.mp-vol{display:none}}
 
   /* ===== hero ===== */
   header.hero{
@@ -192,6 +214,10 @@
   .grid4 .cell{aspect-ratio:1/1;border-radius:12px;overflow:hidden;position:relative;background:#0f294f}
   .grid4 .cell img,.single img{width:100%;height:100%;object-fit:cover;display:block}
   .single{aspect-ratio:16/10}
+  .site-embed{position:relative;aspect-ratio:16/10;background:#fff}
+  .site-embed iframe{position:absolute;top:0;left:0;width:200%;height:200%;
+    border:0;transform:scale(.5);transform-origin:top left}
+  .site-open{position:absolute;inset:0;z-index:2;cursor:pointer}
   .tall{aspect-ratio:3/4;max-height:560px;margin:0 auto}
   .tall img{width:100%;height:100%;object-fit:cover;display:block}
   .ph{
@@ -248,6 +274,15 @@
 
 <nav class="top">
   <a class="logo" href="#top">⚾ ssol</a>
+
+  <div class="miniplayer" title="나의 테마곡">
+    <button class="mp-toggle" id="mpToggle" aria-label="재생/일시정지">▶</button>
+    <span class="mp-note" id="mpNote">♪</span>
+    <span class="mp-title">나의 테마곡</span>
+    <input class="mp-vol" id="mpVol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="볼륨 조절">
+    <audio id="themeAudio" src="theme-song.mp3" loop preload="auto"></audio>
+  </div>
+
   <div class="links">
     <a href="#vr">VR 전시</a>
     <a href="#works">작품</a>
@@ -307,7 +342,7 @@
                onerror="this.parentNode.innerHTML='&lt;div class=&quot;ph&quot;&gt;&lt;span class=&quot;ico&quot;&gt;🎬&lt;/span&gt;vr-preview.mp4&lt;/div&gt;'"></video>
         </div>
       </div>
-      <a class="btn btn-primary" href="https://shapes.app/space/view/18538de2-715c-4e67-8879-784997d591b3/4s298zs2" target="_blank" rel="noopener">⚾ VR 전시 보러가기</a>
+      <a class="btn btn-primary" href="https://shapes.app/space/view/18538de2-715c-4e67-8879-784997d591b3/4s298zs2" target="_blank" rel="noopener" style="font-size:1.3rem;padding:20px 44px;margin-top:6px">⚾ VR 전시 보러가기</a>
     </div>
   </div>
 </section>
@@ -362,6 +397,20 @@
              onerror="this.parentNode.innerHTML='&lt;div class=&quot;ph&quot;&gt;&lt;span class=&quot;ico&quot;&gt;🐚&lt;/span&gt;포스터&lt;br&gt;poster.jpg&lt;/div&gt;'">
       </div>
     </article>
+
+    <!-- Work 4 -->
+    <article class="work">
+      <div class="work-body">
+        <div class="work-num">04</div>
+        <h3>SR Tour, 여행을 경험하는 곳</h3>
+        <p>‘직접 다녀온 전문가가 설계하는 여행’을 컨셉으로 만든 여행사 랜딩페이지예요. 여행 영상부터 패키지·후기까지, 하나의 완성된 사이트로 담아봤습니다.</p>
+        <a class="btn btn-primary" href="https://srtravel.vercel.app/" target="_blank" rel="noopener" style="margin-top:18px">🌏 사이트 보러가기</a>
+      </div>
+      <div class="media site-embed">
+        <iframe src="https://srtravel.vercel.app/" title="SR Tour 웹사이트 미리보기" loading="lazy"></iframe>
+        <a class="site-open" href="https://srtravel.vercel.app/" target="_blank" rel="noopener" aria-label="SR Tour 사이트 열기"></a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -384,8 +433,7 @@
 
 <footer>
   <p class="fin">잘하는 것보다, 계속 만드는 사람 ⚾</p>
-  <p style="margin-bottom:26px">ssol의 첫 XR 포트폴리오 · 2026</p>
-  <a class="btn btn-primary" href="https://shapes.app/space/view/18538de2-715c-4e67-8879-784997d591b3/4s298zs2" target="_blank" rel="noopener">⚾ VR 전시 보러가기</a>
+  <p>ssol의 첫 XR 포트폴리오 · 2026</p>
 </footer>
 
 <script>
@@ -406,6 +454,26 @@
     es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
   },{threshold:.2});
   document.querySelectorAll('.work').forEach(w=>io.observe(w));
+
+  // theme song mini player
+  const audio=document.getElementById('themeAudio');
+  const toggle=document.getElementById('mpToggle');
+  const vol=document.getElementById('mpVol');
+  const player=document.querySelector('.miniplayer');
+  audio.volume=parseFloat(vol.value);
+  function setUI(playing){
+    toggle.textContent=playing?'❚❚':'▶';
+    player.classList.toggle('paused',!playing);
+  }
+  setUI(false);
+  function play(){audio.play().then(()=>setUI(true)).catch(()=>setUI(false));}
+  toggle.addEventListener('click',()=>{audio.paused?play():(audio.pause(),setUI(false));});
+  vol.addEventListener('input',()=>{audio.volume=parseFloat(vol.value);});
+  // try autoplay; if blocked, start on first user interaction
+  play();
+  function kick(){ if(audio.paused){ play(); } window.removeEventListener('pointerdown',kick); window.removeEventListener('keydown',kick); }
+  window.addEventListener('pointerdown',kick);
+  window.addEventListener('keydown',kick);
 </script>
 </body>
 </html>
